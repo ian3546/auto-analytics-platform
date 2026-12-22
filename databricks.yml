@@ -1,0 +1,38 @@
+bundle:
+  name: auto_analytics_platform
+
+# Uncomment once resources/nhtsa_job.yml exists:
+# include:
+#   - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog target for automotive tables
+    default: uat_auto
+  bronze_schema:
+    description: Raw ingested API and sales tables
+    default: bronze
+  silver_schema:
+    description: Cleaned and conformed tables
+    default: silver
+  gold_schema:
+    description: Analytics-ready tables, views, and exports
+    default: gold
+
+targets:
+  uat:
+    default: true
+    mode: development
+    workspace:
+      host: ${DATABRICKS_HOST}
+    variables:
+      catalog: uat_auto
+
+  prod:
+    mode: production
+    workspace:
+      host: ${DATABRICKS_HOST}
+    variables:
+      catalog: prod_auto
+    git:
+      branch: main

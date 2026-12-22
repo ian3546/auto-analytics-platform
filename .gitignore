@@ -1,0 +1,9 @@
+# Databricks CLI & bundle local state
+.databricks/
+.bundle/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
