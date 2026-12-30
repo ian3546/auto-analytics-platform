@@ -1,11 +1,13 @@
 bundle:
   name: auto_analytics_platform
 
-# Uncomment once resources/nhtsa_job.yml exists:
-# include:
-#   - resources/*.yml
+include:
+   - resources/*.yml
 
 variables:
+  workspace_host:
+    description: Databricks workspace URL
+    default: https://dbc-61a57784-0372.cloud.databricks.com
   catalog:
     description: Unity Catalog target for automotive tables
     default: uat_auto
@@ -18,21 +20,25 @@ variables:
   gold_schema:
     description: Analytics-ready tables, views, and exports
     default: gold
+  warehouse_id:
+    description: Serverless SQL warehouse ID
 
 targets:
   uat:
     default: true
     mode: development
     workspace:
-      host: ${DATABRICKS_HOST}
+      profile: DEFAULT
     variables:
       catalog: uat_auto
+      bronze_schema: bronze
 
   prod:
     mode: production
     workspace:
-      host: ${DATABRICKS_HOST}
+      profile: DEFAULT
     variables:
       catalog: prod_auto
+      bronze_schema: bronze
     git:
       branch: main
