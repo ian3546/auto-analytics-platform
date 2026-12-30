@@ -24,9 +24,18 @@ variables:
     description: Serverless SQL warehouse ID
 
 targets:
-  uat:
+  dev:
     default: true
     mode: development
+    workspace:
+      profile: DEFAULT
+    variables:
+      catalog: dev_auto
+      bronze_schema: bronze
+
+  uat:
+    default: true
+    mode: production
     workspace:
       profile: DEFAULT
     variables:
