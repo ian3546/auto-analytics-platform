@@ -1,0 +1,14 @@
+resources:
+  jobs:
+    nhtsa_bronze_ingest:
+      name: "[${bundle.target}] NHTSA Bronze Ingest"
+      description: "Ingests NHTSA data into Unity Catalog Bronze using a serverless SQL warehouse."
+      tasks:
+        - task_key: ingest_nhtsa_bronze
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../scripts/bronze/ingest_nhtsa.sql
+            parameters:
+              catalog: ${var.catalog}
+              schema: ${var.bronze_schema}
